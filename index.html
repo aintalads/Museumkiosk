@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Museum Ticketing Kiosk</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header id="kiosk-header" class="hidden">
+        <button id="back-btn" class="bubble-btn nav-btn">⬅ Back</button>
+        <div class="progress-indicator" id="progress-bar">
+            <span class="step-dot"></span><span class="step-line"></span>
+            <span class="step-dot"></span><span class="step-line"></span>
+            <span class="step-dot"></span><span class="step-line"></span>
+            <span class="step-dot"></span>
+        </div>
+        <div class="header-right">
+            <button id="theme-toggle" class="bubble-btn icon-btn" aria-label="Toggle Theme">🌙</button>
+            <div id="live-total" class="live-total">Total: $0</div>
+        </div>
+    </header>
+
+    <main id="kiosk-container">
+
+     <section id="step-1" class="screen active">
+            <h1 class="hero-title" id="welcome-title">Welcome to the<br>Grand Heritage Museum</h1>
+            <p class="subtitle" id="welcome-subtitle">Touch the screen to begin</p>
+            
+            <div class="language-picker">
+                <button class="bubble-btn lang-btn active" onclick="setLanguage('en', this)">English</button>
+                <button class="bubble-btn lang-btn" onclick="setLanguage('es', this)">Español</button>
+                <button class="bubble-btn lang-btn" onclick="setLanguage('fr', this)">Français</button>
+            </div>
+
+            <button class="bubble-btn primary-btn giant-btn" id="start-btn" onclick="nextStep()">Start ➔</button>
+        </section>
+
+       <section id="step-2" class="screen">
+            <h2>Select Your Tickets</h2>
+            
+            <div class="member-box" onclick="toggleMember()" id="member-toggle-box">
+                <div class="member-info">
+                    <span class="icon">🎟️</span>
+                    <div>
+                        <h3 style="margin-bottom: 5px; text-align: left;">Museum Member?</h3>
+                        <p style="margin: 0; text-align: left;">Tap here to apply your 30% discount.</p>
+                    </div>
+                </div>
+                <div class="checkbox-circle"></div>
+            </div>
+
+            <div class="card-grid">
+                
+                <div class="ticket-card">
+                    <div class="ticket-info">
+                        <span class="icon">👨</span>
+                        <h3>General Admission</h3>
+                        <p class="price" id="price-adult">$100</p>
+                    </div>
+                    <div class="counter-controls">
+                        <button class="bubble-btn ctrl-btn" onclick="updateTicket('adult', -1)">−</button>
+                        <span id="qty-adult" class="qty-display">0</span>
+                        <button class="bubble-btn ctrl-btn" onclick="updateTicket('adult', 1)">+</button>
+                    </div>
+                </div>
+
+                <div class="ticket-card">
+                    <div class="ticket-info">
+                        <span class="icon">🧓</span>
+                        <h3>Senior (65+)</h3>
+                        <p class="price">Free ($0)</p>
+                    </div>
+                    <div class="counter-controls">
+                        <button class="bubble-btn ctrl-btn" onclick="updateTicket('senior', -1)">−</button>
+                        <span id="qty-senior" class="qty-display">0</span>
+                        <button class="bubble-btn ctrl-btn" onclick="updateTicket('senior', 1)">+</button>
+                    </div>
+                </div>
+
+            </div>
+            <button class="bubble-btn primary-btn bottom-right" onclick="nextStep()" id="btn-step-2" disabled>Next ➔</button>
+        </section>
+
+        <section id="step-3" class="screen">
+            <h2>Enhance Your Visit</h2>
+            <div class="card-grid">
+                
+                <div class="ticket-card extra-card" id="card-audio" onclick="toggleExtra('audio')">
+                    <div class="ticket-info">
+                        <span class="icon">🎧</span>
+                        <h3>Audio Guide</h3>
+                        <p class="price">+$5 per person</p>
+                    </div>
+                    <div class="checkbox-circle"></div>
+                </div>
+
+                <div class="ticket-card extra-card" id="card-special" onclick="toggleExtra('special')">
+                    <div class="ticket-info">
+                        <span class="icon">🏛️</span>
+                        <h3>Special Exhibition</h3>
+                        <p class="price">+$10 flat rate</p>
+                    </div>
+                    <div class="checkbox-circle"></div>
+                </div>
+
+            </div>
+            <button class="bubble-btn primary-btn bottom-right" onclick="nextStep()">Review Order ➔</button>
+        </section>
+
+        <section id="step-4" class="screen">
+            <h2>Order Summary</h2>
+            <div class="summary-box">
+                <ul id="summary-list" class="summary-list">
+                    </ul>
+                <hr>
+                <div class="summary-total">
+                    <span>Total Due:</span>
+                    <span id="summary-total-price">$0</span>
+                </div>
+            </div>
+            <button class="bubble-btn primary-btn giant-btn mt-2" onclick="nextStep()">Confirm & Pay ➔</button>
+        </section>
+
+        <section id="step-5" class="screen">
+            <h2>How would you like to pay?</h2>
+            <div class="card-grid">
+                <button class="bubble-btn payment-btn" onclick="processPayment('Credit Card')">
+                    <span class="icon">💳</span> Insert/Tap Card
+                </button>
+                <button class="bubble-btn payment-btn" onclick="processPayment('Mobile Pay')">
+                    <span class="icon">📱</span> Apple / Google Pay
+                </button>
+                <button class="bubble-btn payment-btn" onclick="processPayment('Cash')">
+                    <span class="icon">💵</span> Cash Insert
+                </button>
+            </div>
+            <p id="payment-instruction" class="instruction-text"></p>
+        </section>
+
+      <section id="step-6" class="screen text-center">
+            <h1 class="hero-title">Thank You!</h1>
+            <p class="subtitle">Please take your printed tickets below.</p>
+            
+            <div class="printing-animation">
+                <div class="receipt-paper">
+                    <div class="qr-placeholder">
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=MuseumTicket" alt="QR Code">
+                    </div>
+                    <div id="receipt-details">
+                        </div>
+                </div>
+            </div>
+
+            <button class="bubble-btn primary-btn mt-2" onclick="resetKiosk()">Done</button>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,226 @@
+/* --- Variables (Museum Palette) --- */
+:root {
+    --bg-color: #F7F5F0;     /* Cream */
+    --text-color: #3E2723;   /* Dark Brown */
+    --accent-color: #8D6E63; /* Warm Brown */
+    --primary-color: #CD7F32;/* Gold/Bronze */
+    --card-bg: #FFFFFF;
+    --bubble-bg: #EFEBE9;    /* Tan */
+    --shadow: 0 10px 30px rgba(62, 39, 35, 0.08);
+    --border-radius: 24px;
+}
+
+[data-theme="dark"] {
+    --bg-color: #2D201C;
+    --text-color: #F7F5F0;
+    --accent-color: #A1887F;
+    --primary-color: #E6A869;
+    --card-bg: #3E2723;
+    --bubble-bg: #4E342E;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+/* --- Base Setup --- */
+* { box-sizing: border-box; margin: 0; padding: 0; user-select: none; /* Prevent text selection on tap */ }
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden; /* Lock scrolling for kiosk */
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* --- Header & Navigation --- */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 30px 50px;
+    height: 100px;
+    transition: opacity 0.3s;
+}
+header.hidden { opacity: 0; pointer-events: none; }
+.header-right { display: flex; gap: 20px; align-items: center; }
+
+.live-total {
+    font-size: 2rem;
+    font-weight: bold;
+    background: var(--card-bg);
+    padding: 15px 30px;
+    border-radius: 50px;
+    box-shadow: var(--shadow);
+}
+
+.progress-indicator { display: flex; align-items: center; gap: 10px; }
+.step-dot { width: 20px; height: 20px; border-radius: 50%; background: var(--bubble-bg); transition: 0.3s; }
+.step-dot.active { background: var(--primary-color); transform: scale(1.2); }
+.step-line { width: 40px; height: 4px; background: var(--bubble-bg); border-radius: 2px; }
+
+/* --- Buttons --- */
+.bubble-btn {
+    background: var(--card-bg);
+    color: var(--text-color);
+    border: none;
+    padding: 20px 40px;
+    border-radius: 50px;
+    font-size: 1.5rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    transition: transform 0.1s, background 0.2s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+.bubble-btn:active { transform: scale(0.95); background: var(--bubble-bg); }
+.primary-btn { background: var(--primary-color); color: #fff; }
+.primary-btn:disabled { background: var(--bubble-bg); color: var(--accent-color); opacity: 0.5; pointer-events: none; }
+.giant-btn { font-size: 2rem; padding: 25px 60px; }
+.icon-btn { padding: 20px; border-radius: 50%; width: 70px; height: 70px; }
+.nav-btn { font-size: 1.5rem; }
+
+/* Language Picker specific */
+.language-picker { display: flex; gap: 15px; margin-bottom: 40px; }
+.language-picker .active { background-color: var(--primary-color); color: #fff; }
+
+/* --- Screens & Layout --- */
+#kiosk-container { flex: 1; position: relative; display: flex; justify-content: center; align-items: center; }
+.screen {
+    position: absolute;
+    width: 80%;
+    max-width: 1000px;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    opacity: 0;
+    transform: translateY(20px);
+}
+.screen.active {
+    display: flex;
+    animation: slideUp 0.4s forwards ease-out;
+}
+
+@keyframes slideUp {
+    to { opacity: 1; transform: translateY(0); }
+}
+
+h1.hero-title { font-size: 4rem; text-align: center; margin-bottom: 20px; line-height: 1.1; }
+h2 { font-size: 3rem; margin-bottom: 40px; text-align: center; }
+.subtitle { font-size: 1.8rem; color: var(--accent-color); margin-bottom: 50px; }
+
+/* --- Cards (Tickets & Extras) --- */
+.card-grid { display: flex; gap: 30px; width: 100%; justify-content: center; flex-wrap: wrap; margin-bottom: 40px;}
+.ticket-card {
+    background: var(--card-bg);
+    border-radius: var(--border-radius);
+    padding: 30px;
+    width: 300px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 20px;
+    border: 4px solid transparent;
+    transition: 0.2s;
+}
+.ticket-info .icon { font-size: 4rem; display: block; margin-bottom: 10px; }
+.ticket-info h3 { font-size: 1.8rem; margin-bottom: 10px; }
+.ticket-info .price { font-size: 1.5rem; color: var(--accent-color); font-weight: bold; }
+
+/* Counter Controls */
+.counter-controls { display: flex; align-items: center; gap: 20px; background: var(--bg-color); padding: 10px; border-radius: 50px; }
+.ctrl-btn { padding: 0; width: 60px; height: 60px; font-size: 2rem; }
+.qty-display { font-size: 2rem; font-weight: bold; width: 40px; text-align: center; }
+
+/* Extra Selectable Cards */
+.extra-card { cursor: pointer; }
+.extra-card.selected { border-color: var(--primary-color); background: var(--bubble-bg); }
+.checkbox-circle { width: 40px; height: 40px; border-radius: 50%; border: 3px solid var(--accent-color); background: var(--card-bg); transition: 0.2s; }
+.extra-card.selected .checkbox-circle { background: var(--primary-color); border-color: var(--primary-color); }
+.extra-card.selected .checkbox-circle::after { content: "✓"; color: white; font-size: 1.5rem; font-weight: bold; }
+
+/* --- Summary Box --- */
+.summary-box { background: var(--card-bg); width: 100%; max-width: 600px; border-radius: var(--border-radius); padding: 40px; box-shadow: var(--shadow); }
+.summary-list { list-style: none; font-size: 1.8rem; }
+.summary-list li { display: flex; justify-content: space-between; margin-bottom: 15px; }
+.summary-box hr { border: none; border-top: 2px solid var(--bubble-bg); margin: 20px 0; }
+.summary-total { display: flex; justify-content: space-between; font-size: 2.5rem; font-weight: bold; }
+.mt-2 { margin-top: 40px; }
+
+/* --- Payment & Printing --- */
+.payment-btn { flex-direction: column; padding: 40px; width: 250px; font-size: 1.8rem; border-radius: var(--border-radius); }
+.payment-btn .icon { font-size: 4rem; margin-bottom: 10px; }
+.instruction-text { font-size: 1.8rem; margin-top: 30px; height: 30px; font-weight: bold; color: var(--primary-color); }
+
+/* Updated printing height for longer receipts */
+.printing-animation { height: 350px; overflow: hidden; position: relative; margin-top: 20px; display: flex; justify-content: center;}
+.receipt-paper {
+    background: white; width: 200px; padding: 20px; text-align: center; color: #000;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2); border-bottom-left-radius: 10px; border-bottom-right-radius: 10px;
+    animation: printOut 3s forwards ease-out; transform: translateY(-100%);
+}
+.qr-placeholder img { width: 100%; height: auto; margin-bottom: 10px; }
+@keyframes printOut { to { transform: translateY(0); } }
+
+/* Utils */
+.bottom-right { position: absolute; bottom: -80px; right: 0; }
+.text-center { text-align: center; }
+
+/* --- Member Discount Box --- */
+.member-box {
+    background: var(--card-bg);
+    border-radius: var(--border-radius);
+    padding: 20px 30px;
+    width: 100%;
+    max-width: 630px;
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    border: 4px solid transparent;
+    transition: 0.2s;
+    margin-bottom: 30px;
+}
+.member-box.selected {
+    border-color: var(--primary-color);
+    background: var(--bubble-bg);
+}
+.member-box.selected .checkbox-circle {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+}
+.member-box.selected .checkbox-circle::after {
+    content: "✓"; color: white; font-size: 1.5rem; font-weight: bold; 
+    display: flex; align-items: center; justify-content: center; height: 100%;
+}
+.member-info { display: flex; align-items: center; gap: 20px; }
+.member-info .icon { font-size: 3rem; }
+
+/* --- Dynamic Receipt Specifics --- */
+#receipt-details {
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 2px dashed #ccc;
+    text-align: left;
+    color: #333;
+}
+#receipt-details p {
+    font-size: 1.1rem;
+    margin: 5px 0;
+    display: flex;
+    gap: 10px;
+}
+.receipt-total {
+    margin-top: 15px;
+    padding-top: 10px;
+    border-top: 2px solid #333;
+    font-size: 1.4rem;
+    font-weight: bold;
+    text-align: right;
+}
